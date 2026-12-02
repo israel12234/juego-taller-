@@ -1,0 +1,603 @@
+/* ==========================================================================
+   2048 — Hoja de estilos Mobile-First (sin anchos fijos en px)
+   Unidades utilizadas: rem, em, %, vw, dvh, ch, clamp(), min()
+   ========================================================================== */
+
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-elevated: #273549;
+  --color-board: #334155;
+  --color-cell-empty: #475569;
+  --color-text-primary: #f8fafc;
+  --color-text-muted: #cbd5e1;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-text: #0f172a;
+  --color-border: rgba(248, 250, 252, 0.12);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --grid-size: 4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background: radial-gradient(circle at top, #1e293b 0%, var(--color-bg) 65%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: clip;
+}
+
+/* Regla preventiva para multimedia adaptativa */
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Layout principal (Mobile-First: una columna centrada)
+   -------------------------------------------------------------------------- */
+.app-shell {
+  width: 100%;
+  max-width: min(100%, 34rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.75rem);
+  align-items: start;
+}
+
+.hud-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera y marcadores (Flexbox con flex-wrap)
+   -------------------------------------------------------------------------- */
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand-block {
+  min-width: 0;
+  flex: 1 1 11rem;
+}
+
+.game-title {
+  margin: 0;
+  font-size: clamp(2.125rem, 7vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.game-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  color: var(--color-text-muted);
+  max-width: 34ch;
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  flex: 0 1 auto;
+}
+
+.score-card {
+  min-width: 5.25rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.score-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.score-value {
+  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Barra de controles (Flexbox con flex-wrap)
+   -------------------------------------------------------------------------- */
+.controls-bar {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.controls-hint {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.controls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 0 1 auto;
+}
+
+.select-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.select-input {
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-elevated);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible,
+.select-input:focus-visible {
+  outline: 0.125rem solid var(--color-accent-hover);
+  outline-offset: 0.125rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tablero bidimensional (CSS Grid 100% fluido)
+   -------------------------------------------------------------------------- */
+.board-column {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.board-frame {
+  position: relative;
+  width: 100%;
+  max-width: min(100%, 30rem);
+  aspect-ratio: 1 / 1;
+  padding: clamp(0.5rem, 2vw, 0.875rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-board);
+  border: 0.0625rem solid var(--color-border);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
+  touch-action: none;
+}
+
+.board-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-size), minmax(0, 1fr));
+  gap: clamp(0.375rem, 1.8vw, 0.75rem);
+}
+
+.board-cell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-cell-empty);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: clamp(1.125rem, 5vw, 2.125rem);
+  line-height: 1;
+  color: var(--color-text-primary);
+  user-select: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.board-grid[data-size="5"] .board-cell {
+  font-size: clamp(0.95rem, 4vw, 1.7rem);
+}
+
+/* Ajuste tipográfico para fichas de 3 y 4 dígitos en móvil */
+.board-cell[data-value="128"],
+.board-cell[data-value="256"],
+.board-cell[data-value="512"] {
+  font-size: clamp(0.95rem, 4.1vw, 1.8rem);
+}
+
+.board-cell[data-value="1024"],
+.board-cell[data-value="2048"],
+.board-cell[data-tier="super"] {
+  font-size: clamp(0.8rem, 3.2vw, 1.45rem);
+}
+
+.board-grid[data-size="5"] .board-cell[data-value="1024"],
+.board-grid[data-size="5"] .board-cell[data-value="2048"],
+.board-grid[data-size="5"] .board-cell[data-tier="super"] {
+  font-size: clamp(0.7rem, 2.7vw, 1.2rem);
+}
+
+/* Paleta de contraste alto por valor de ficha */
+.board-cell[data-value="2"] {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.board-cell[data-value="4"] {
+  background-color: #fde68a;
+  color: #0f172a;
+}
+
+.board-cell[data-value="8"] {
+  background-color: #fdba74;
+  color: #0f172a;
+}
+
+.board-cell[data-value="16"] {
+  background-color: #fb923c;
+  color: #0f172a;
+}
+
+.board-cell[data-value="32"] {
+  background-color: #f97316;
+  color: #fff7ed;
+}
+
+.board-cell[data-value="64"] {
+  background-color: #ef4444;
+  color: #fef2f2;
+}
+
+.board-cell[data-value="128"] {
+  background-color: #facc15;
+  color: #0f172a;
+}
+
+.board-cell[data-value="256"] {
+  background-color: #eab308;
+  color: #0f172a;
+}
+
+.board-cell[data-value="512"] {
+  background-color: #10b981;
+  color: #052e16;
+}
+
+.board-cell[data-value="1024"] {
+  background-color: #06b6d4;
+  color: #082f49;
+}
+
+.board-cell[data-value="2048"] {
+  background-color: #f59e0b;
+  color: #0f172a;
+  box-shadow: 0 0 1.25rem rgba(245, 158, 11, 0.55);
+}
+
+.board-cell[data-tier="super"] {
+  background-color: #a855f7;
+  color: #faf5ff;
+  box-shadow: 0 0 1.25rem rgba(168, 85, 247, 0.55);
+}
+
+.board-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(0.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.board-overlay--won {
+  background-color: rgba(120, 53, 15, 0.88);
+}
+
+.board-overlay--won .overlay-title {
+  color: #fde68a;
+}
+
+.board-overlay--lost .overlay-title {
+  color: #fda4af;
+}
+
+.board-overlay[hidden] {
+  display: none;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 800;
+}
+
+.overlay-message {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.overlay-actions {
+  margin-top: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-board);
+}
+
+/* --------------------------------------------------------------------------
+   Controles direccionales en pantalla (computadora / ratón y accesibilidad)
+   -------------------------------------------------------------------------- */
+.dpad-panel {
+  width: 100%;
+  max-width: min(100%, 18rem);
+  display: flex;
+  justify-content: center;
+}
+
+.dpad-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(2.75rem, auto));
+  gap: 0.5rem;
+}
+
+.dpad-btn {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 0.0625rem solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  user-select: none;
+  transition: background-color 0.12s ease, transform 0.08s ease, border-color 0.12s ease;
+}
+
+.dpad-btn--up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dpad-btn--left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpad-btn--down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.dpad-btn--right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.dpad-btn:hover,
+.dpad-btn:focus-visible {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-accent);
+}
+
+.dpad-btn:active,
+.dpad-btn.is-active {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border-color: var(--color-accent);
+  transform: scale(0.96);
+}
+
+.dpad-btn:focus-visible {
+  outline: 0.125rem solid var(--color-accent-hover);
+  outline-offset: 0.125rem;
+}
+
+.dpad-arrow {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.dpad-key {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+/* --------------------------------------------------------------------------
+   Panel de instrucciones y teclas
+   -------------------------------------------------------------------------- */
+kbd {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  margin-inline: 0.08rem;
+  border-radius: 0.3rem;
+  border: 0.0625rem solid var(--color-border);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.instructions-panel {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.instructions-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.instructions-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints progresivos (Mobile-First -> Tablet -> Escritorio)
+   -------------------------------------------------------------------------- */
+
+/* Tablet (>= 48em / 768px) */
+@media (min-width: 48em) {
+  .app-shell {
+    max-width: min(100%, 42rem);
+    gap: 1.5rem;
+  }
+
+  .board-frame {
+    max-width: min(100%, 31rem);
+  }
+}
+
+/* Escritorio (>= 64em / 1024px, incluye 1440px) */
+@media (min-width: 64em) {
+  body {
+    align-items: center;
+  }
+
+  .app-shell {
+    max-width: min(100%, 68rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .hud-column {
+    gap: var(--space-lg);
+  }
+
+  .board-frame {
+    max-width: min(100%, 32rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .dpad-btn,
+  .board-cell {
+    transition: none;
+  }
+}

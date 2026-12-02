@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 — Edición Responsiva</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud-column" aria-label="Información y controles del juego">
+      <header class="game-header">
+        <div class="brand-block">
+          <h1 class="game-title">2048</h1>
+          <p class="game-subtitle">Combina fichas iguales hasta alcanzar la ficha 2048.</p>
+        </div>
+
+        <div class="scoreboard" aria-label="Marcadores de partida">
+          <div class="score-card">
+            <span class="score-label">Puntos</span>
+            <output id="score-value" class="score-value">0</output>
+          </div>
+          <div class="score-card">
+            <span class="score-label">Récord</span>
+            <output id="best-score-value" class="score-value">0</output>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls-bar" aria-label="Acciones de partida">
+        <p id="game-status" class="controls-hint" role="status" aria-live="polite">
+          Tablero listo. Selecciona el tamaño o inicia una partida.
+        </p>
+
+        <div class="controls-actions">
+          <label class="select-field" for="grid-size-select">
+            <span class="select-label">Tablero</span>
+            <select id="grid-size-select" class="select-input">
+              <option value="4" selected>4 × 4</option>
+              <option value="5">5 × 5</option>
+            </select>
+          </label>
+
+          <button type="button" id="new-game-btn" class="btn btn-primary">
+            Nueva partida
+          </button>
+        </div>
+      </section>
+
+      <aside class="instructions-panel" aria-label="Cómo jugar">
+        <h2 class="instructions-title">Cómo jugar</h2>
+        <ul class="instructions-list">
+          <li><strong>Móvil y tablet:</strong> desliza sobre el tablero o usa los botones direccionales.</li>
+          <li><strong>Computadora:</strong> usa las flechas del teclado, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, haz clic en los botones direccionales o pulsa <kbd>R</kbd> para reiniciar.</li>
+          <li><strong>Objetivo:</strong> une dos fichas con el mismo número para sumarlas.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="board-column" aria-label="Área del tablero y controles direccionales">
+      <div class="board-frame">
+        <div
+          id="game-board"
+          class="board-grid"
+          role="grid"
+          aria-label="Tablero 2048"
+        ></div>
+
+        <div id="game-overlay" class="board-overlay" hidden aria-live="polite">
+          <p id="overlay-title" class="overlay-title"></p>
+          <p id="overlay-message" class="overlay-message"></p>
+          <div class="overlay-actions">
+            <button type="button" id="continue-btn" class="btn btn-secondary" hidden>
+              Seguir jugando
+            </button>
+            <button type="button" id="retry-btn" class="btn btn-primary">
+              Jugar de nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section class="dpad-panel" aria-label="Controles direccionales en pantalla">
+        <div id="directional-pad" class="dpad-grid" role="group" aria-label="Mover fichas">
+          <button
+            type="button"
+            class="dpad-btn dpad-btn--up"
+            data-direction="up"
+            aria-label="Mover arriba"
+            title="Arriba (Flecha arriba / W)"
+          >
+            <span class="dpad-arrow" aria-hidden="true">↑</span>
+            <span class="dpad-key" aria-hidden="true">W</span>
+          </button>
+
+          <button
+            type="button"
+            class="dpad-btn dpad-btn--left"
+            data-direction="left"
+            aria-label="Mover izquierda"
+            title="Izquierda (Flecha izquierda / A)"
+          >
+            <span class="dpad-arrow" aria-hidden="true">←</span>
+            <span class="dpad-key" aria-hidden="true">A</span>
+          </button>
+
+          <button
+            type="button"
+            class="dpad-btn dpad-btn--down"
+            data-direction="down"
+            aria-label="Mover abajo"
+            title="Abajo (Flecha abajo / S)"
+          >
+            <span class="dpad-arrow" aria-hidden="true">↓</span>
+            <span class="dpad-key" aria-hidden="true">S</span>
+          </button>
+
+          <button
+            type="button"
+            class="dpad-btn dpad-btn--right"
+            data-direction="right"
+            aria-label="Mover derecha"
+            title="Derecha (Flecha derecha / D)"
+          >
+            <span class="dpad-arrow" aria-hidden="true">→</span>
+            <span class="dpad-key" aria-hidden="true">D</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script defer src="src/gameEngine.js"></script>
+  <script defer src="src/inputTouch.js"></script>
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
